@@ -1,0 +1,63 @@
+import time
+
+score = 0
+
+def loading(text):
+    print(text + "...")
+    time.sleep(1)
+
+def question(q, a1, a2, correct):
+    global score
+    print("\n" + q)
+    print("1 -", a1)
+    print("2 -", a2)
+
+    answer = input("Ваш ответ: ")
+
+    if answer == correct:
+        print("✅ Правильно!")
+        score += 1
+    else:
+        print("❌ Неправильно")
+
+while True:
+    print("\n🎮 === MINI QUIZ GAME === 🎮")
+    print("1 - Начать игру")
+    print("0 - Выход")
+    print("Очки:", score)
+
+    choice = input("Выбор: ")
+
+    if choice == "0":
+        print("Пока 👋")
+        break
+
+    elif choice == "1":
+        loading("Загрузка игры")
+
+        question(
+            "Что используется для задержки в Python?",
+            "time.sleep()",
+            "print()",
+            "1"
+        )
+
+        question(
+            "Что делает input()?",
+            "Выводит текст",
+            "Получает ввод пользователя",
+            "2"
+        )
+
+        question(
+            "Что такое переменная?",
+            "Хранит данные",
+            "Рисует картинки",
+            "1"
+        )
+
+        print("\n🎯 Игра окончена!")
+        print("Твои очки:", score)
+
+    else:
+        print("Ошибка ввода")
